@@ -511,6 +511,17 @@ render();
 updateDashboard();
 renderEvents();
 showActivity();
+function login(){
+ const username = document.getElementById("loginUsername").value.trim();
+ const password = document.getElementById("loginPassword").value;
+
+ if(username === "admin" && password === "nimrod123"){
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("app").style.display = "block";
+ } else {
+  document.getElementById("loginError").textContent = "Incorrect username or password.";
+ }
+}
 </script>
 </body>
 </html>
