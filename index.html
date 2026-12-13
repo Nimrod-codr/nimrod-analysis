@@ -4,24 +4,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nimrod Analysis | School Management</title>
+<title>NIMROD ANALYSIS</title>
 <style>
-:root{
+:root {
 --green:#35a94d;
 --darkgreen:#08751c;
 --light:#f4f6f4;
---blue:#36a6c7;
 --ink:#17243a;
 }
-*{box-sizing:border-box}
-body{
+* {box-sizing:border-box}
+body {
 margin:0;
 font-family:Arial,sans-serif;
 background:var(--light);
 color:var(--ink);
 padding-bottom:85px;
 }
-header{
+button,input,select {
+width:100%;
+padding:12px;
+margin:6px 0;
+border:1px solid #d5ded7;
+border-radius:8px;
+font-size:15px;
+}
+button {
+background:var(--green);
+color:white;
+border:0;
+font-weight:bold;
+cursor:pointer;
+}
+#loginScreen {
+position:fixed;
+inset:0;
+z-index:9999;
+background:#f4f6f4;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+.login-box {
+background:white;
+width:100%;
+max-width:420px;
+padding:28px 22px;
+border-radius:18px;
+box-shadow:0 5px 25px #0002;
+text-align:center;
+}
+.login-logo {font-size:48px}
+.login-box h1 {color:var(--darkgreen);font-size:23px}
+.login-box p {color:#66736a;line-height:1.5}
+.login-error {color:#c0392b;font-size:13px}
+header {
 background:white;
 padding:17px 18px;
 display:flex;
@@ -29,33 +66,22 @@ align-items:center;
 justify-content:space-between;
 box-shadow:0 2px 8px #00000012;
 }
-.brand{font-size:21px;font-weight:bold;color:var(--darkgreen)}
-.header-actions{display:flex;gap:12px}
-.header-actions button{
-width:43px;height:43px;padding:0;
-background:#f2f5f2;color:#17243a;
-border-radius:10px;font-size:20px;
-}
-.topnav{
-display:flex;
-background:var(--green);
-overflow-x:auto;
-}
-.topnav button{
+.brand {font-size:21px;font-weight:bold;color:var(--darkgreen)}
+.header-actions {display:flex;gap:8px}
+.header-actions button {width:43px;height:43px;padding:0}
+.topnav {display:flex;background:var(--green);overflow-x:auto}
+.topnav button {
 min-width:33.33%;
 background:transparent;
 color:white;
-border:0;
 border-radius:0;
 padding:13px 5px;
-font-size:14px;
-font-weight:bold;
 }
-.topnav button.active{background:#086b16}
-main{max-width:850px;margin:auto;padding:18px 14px}
-.page{display:none}
-.page.active{display:block}
-.welcome{
+.topnav button.active {background:#086b16}
+main {max-width:850px;margin:auto;padding:18px 14px}
+.page {display:none}
+.page.active {display:block}
+.welcome {
 background:white;
 border-radius:17px;
 padding:35px 20px;
@@ -63,24 +89,27 @@ text-align:center;
 margin-bottom:20px;
 box-shadow:0 3px 15px #0000000c;
 }
-.avatar{
+.avatar {
 width:100px;height:100px;
 border-radius:50%;
 background:#e1f4e5;
 color:var(--darkgreen);
-display:flex;align-items:center;justify-content:center;
-font-size:45px;margin:0 auto 15px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:45px;
+margin:0 auto 15px;
 }
-.welcome h2{font-size:23px;margin:8px 0;color:var(--ink)}
-.welcome h2 span{color:#43a4bb}
-.welcome p{font-size:16px;line-height:1.6;margin:12px auto 0;max-width:350px}
-.cards{
+.welcome h2 {font-size:23px;margin:8px 0}
+.welcome h2 span {color:#43a4bb}
+.welcome p {line-height:1.6}
+.cards,.stats {
 display:grid;
 grid-template-columns:1fr 1fr;
 gap:13px;
 margin:20px 0;
 }
-.metric{
+.metric {
 background:white;
 border-radius:15px;
 padding:17px 14px;
@@ -89,67 +118,34 @@ align-items:center;
 gap:12px;
 box-shadow:0 2px 10px #00000009;
 }
-.metric-icon{
+.metric-icon {
 width:47px;height:47px;
 border-radius:9px;
 background:#e1f7fa;
-display:flex;align-items:center;justify-content:center;
+display:flex;
+align-items:center;
+justify-content:center;
 font-size:25px;
 }
-.metric strong{font-size:23px;display:block}
-.metric small{color:#77808a;font-size:14px;display:block;margin-top:5px}
-.section-title{
-font-size:21px;
-font-weight:normal;
-margin:25px 0 14px;
-}
-.event{
-background:white;
-padding:18px;
-border-radius:12px;
-margin-bottom:12px;
-box-shadow:0 2px 10px #00000009;
-}
-.event strong{font-size:16px}
-.event p{color:#77808a;margin-bottom:0}
-.card{
+.metric strong {font-size:23px;display:block}
+.metric small {color:#77808a;display:block;margin-top:5px}
+.section-title {font-size:21px;font-weight:normal;margin:25px 0 14px}
+.event,.card {
 background:white;
 padding:17px;
 border-radius:13px;
 margin-bottom:16px;
 box-shadow:0 2px 10px #00000009;
 }
-h2{font-size:20px;margin-top:0}
-input,select,button{
-width:100%;
-padding:12px;
-margin:6px 0;
-border:1px solid #d5ded7;
-border-radius:8px;
-font-size:15px;
-}
-input,select{background:white;color:#17243a}
-button{
-background:var(--green);
-color:white;
-border:0;
-font-weight:bold;
-cursor:pointer;
-}
-button:active{opacity:.8}
-.subjects{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:8px;
-}
-.subjects label{font-size:12px;color:#53635a}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:10px 7px;border-bottom:1px solid #e5e9e5;text-align:left}
-.table-wrap{overflow-x:auto}
-.small{font-size:12px;color:#77808a}
-.result{color:#168b39;font-weight:bold}
-.danger{background:#c0392b}
-.bottomnav{
+.event p,.small {color:#77808a;font-size:13px}
+.subjects {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.subjects label {font-size:12px;color:#53635a}
+table {width:100%;border-collapse:collapse;font-size:13px}
+th,td {padding:10px 7px;border-bottom:1px solid #e5e9e5;text-align:left}
+.table-wrap {overflow-x:auto}
+.result {color:#168b39;font-weight:bold}
+.danger {background:#c0392b}
+.bottomnav {
 position:fixed;
 bottom:0;left:0;right:0;
 height:76px;
@@ -159,38 +155,54 @@ justify-content:space-around;
 box-shadow:0 -2px 12px #00000012;
 z-index:10;
 }
-.bottomnav button{
-background:white;color:#293442;
+.bottomnav button {
+background:white;
+color:#293442;
 border-radius:0;
 padding:7px 2px;
 margin:0;
 font-weight:normal;
 font-size:12px;
 }
-.bottomnav button.active{
+.bottomnav button.active {
 color:var(--green);
 border-top:4px solid var(--green);
 }
-.bottomnav span{display:block;font-size:23px;margin-bottom:4px}
-.notice{
-background:#fff5d9;color:#76530a;
-padding:12px;border-radius:8px;font-size:13px;
+.bottomnav span {display:block;font-size:23px;margin-bottom:4px}
+.notice {
+background:#fff5d9;
+color:#76530a;
+padding:12px;
+border-radius:8px;
+font-size:13px;
 }
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-@media(max-width:380px){
-.brand{font-size:17px}
-.metric{gap:7px;padding:12px 8px}
-.metric-icon{width:38px;height:38px;font-size:20px}
-.metric strong{font-size:20px}
+@media(max-width:380px) {
+.brand {font-size:17px}
+.metric {gap:7px;padding:12px 8px}
+.metric-icon {width:38px;height:38px;font-size:20px}
+.metric strong {font-size:20px}
 }
-@media print{
-.bottomnav,.topnav,header,.no-print{display:none!important}
-body{padding:0;background:white}
+@media print {
+.bottomnav,.topnav,header,.no-print {display:none!important}
+body {padding:0;background:white}
 }
 </style>
 </head>
 <body>
-
+<div id="loginScreen">
+<div class="login-box">
+<div class="login-logo">🎓</div>
+<h1>NIMROD ANALYSIS</h1>
+<p>School Management and Examination System</p>
+<p>Welcome! Please sign in to continue.</p>
+<input id="loginUsername" placeholder="Username">
+<input id="loginPassword" type="password" placeholder="Password">
+<button onclick="login()">Sign In</button>
+<p class="login-error" id="loginError"></p>
+<p class="small">Demo access: admin / nimrod123</p>
+</div>
+</div>
+<div id="app" style="display:none">
 <header>
 <div class="brand">NIMROD ANALYSIS</div>
 <div class="header-actions">
@@ -199,54 +211,33 @@ body{padding:0;background:white}
 <button onclick="showPage('more')">👤</button>
 </div>
 </header>
-
 <nav class="topnav">
 <button id="top-dashboard" class="active" onclick="showPage('home')">▦<br>Dashboard</button>
 <button id="top-subjects" onclick="showPage('subjects')">▥<br>My Subjects</button>
 <button id="top-classes" onclick="showPage('classes')">♧<br>Classes</button>
 </nav>
-
 <main>
-
 <!-- HOME DASHBOARD -->
 <section id="home" class="page active">
 <div class="welcome">
 <div class="avatar">🎓</div>
 <h2>Welcome <span>Nimrod</span></h2>
-<p>Manage your school's exams and student performance from the comfort of your mobile phone.</p>
+<p>Manage your school's exams and student performance from your mobile phone.</p>
 </div>
 
 <div class="cards">
-<div class="metric">
-<div class="metric-icon">👥</div>
-<div><strong id="teacherCount">0</strong><small>Teachers</small></div>
-</div>
-<div class="metric" onclick="showPage('exams')">
-<div class="metric-icon">🎓</div>
-<div><strong id="studentCount">0</strong><small>Students</small></div>
-</div>
-<div class="metric">
-<div class="metric-icon">📘</div>
-<div><strong id="staffCount">0</strong><small>Staff</small></div>
-</div>
-<div class="metric" onclick="showPage('classes')">
-<div class="metric-icon">🏫</div>
-<div><strong>4</strong><small>Forms</small></div>
-</div>
+<div class="metric"><div class="metric-icon">👥</div><div><strong id="teacherCount">0</strong><small>Teachers</small></div></div>
+<div class="metric" onclick="showPage('exams')"><div class="metric-icon">🎓</div><div><strong id="studentCount">0</strong><small>Students</small></div></div>
+<div class="metric"><div class="metric-icon">📘</div><div><strong id="staffCount">0</strong><small>Staff</small></div></div>
+<div class="metric" onclick="showPage('classes')"><div class="metric-icon">🏫</div><div><strong>4</strong><small>Forms</small></div></div>
 </div>
 
 <h2 class="section-title">Upcoming Events</h2>
-<div id="events">
-<div class="event">
-<strong>📅 School activities</strong>
-<p>Add your upcoming school events here.</p>
-</div>
-</div>
-<button class="no-print" onclick="addEvent()">＋ Add Event</button>
+<div id="events"></div>
+<button onclick="addEvent()">＋ Add Event</button>
 <button onclick="showPage('exams')">Open Examination Management →</button>
 </section>
 
-<!-- SUBJECTS -->
 <section id="subjects" class="page">
 <div class="card">
 <h2>My Subjects</h2>
@@ -255,22 +246,19 @@ body{padding:0;background:white}
 </div>
 </section>
 
-<!-- CLASSES -->
 <section id="classes" class="page">
 <div class="card">
 <h2>School Classes</h2>
 <div class="stats">
-<div class="metric"><div><strong>Form One</strong><small>Class</small></div></div>
-<div class="metric"><div><strong>Form Two</strong><small>Class</small></div></div>
-<div class="metric"><div><strong>Form Three</strong><small>Class</small></div></div>
-<div class="metric"><div><strong>Form Four</strong><small>Class</small></div></div>
+<div class="metric">Form One</div>
+<div class="metric">Form Two</div>
+<div class="metric">Form Three</div>
+<div class="metric">Form Four</div>
 </div>
-<p class="small">Student totals update when records are entered.</p>
 <div id="classCounts"></div>
 </div>
 </section>
 
-<!-- EXAMINATIONS -->
 <section id="exams" class="page">
 <div class="card">
 <h2>Examination Management</h2>
@@ -287,7 +275,7 @@ body{padding:0;background:white}
 <h2>Enter Subject Marks (0–100)</h2>
 <div class="subjects" id="subjectInputs"></div>
 <button onclick="saveStudent()">Save Student Results</button>
-<p class="small">Default grading: A 80+, B 70+, C 60+, D 50+, E below 50. Confirm your school's grading scale before official use.</p>
+<p class="small">Default grading: A 80+, B 70+, C 60+, D 50+, E below 50.</p>
 </div>
 
 <div class="card">
@@ -295,9 +283,7 @@ body{padding:0;background:white}
 <input id="search" placeholder="Search student or admission number" oninput="render()">
 <div class="table-wrap">
 <table>
-<thead>
-<tr><th>Student</th><th>Class</th><th>Total</th><th>Average</th><th>Grade</th><th>Action</th></tr>
-</thead>
+<thead><tr><th>Student</th><th>Class</th><th>Total</th><th>Average</th><th>Grade</th><th>Action</th></tr></thead>
 <tbody id="records"></tbody>
 </table>
 </div>
@@ -311,26 +297,22 @@ body{padding:0;background:white}
 </div>
 </section>
 
-<!-- CALENDAR -->
 <section id="calendar" class="page">
 <div class="card">
 <h2>School Calendar</h2>
-<p>Upcoming school events</p>
 <div id="calendarEvents"></div>
 <button onclick="addEvent()">＋ Add Event</button>
 </div>
 </section>
 
-<!-- MESSAGES -->
 <section id="messages" class="page">
 <div class="card">
 <h2>Messages</h2>
 <p>School communication centre.</p>
-<p class="small">Messaging will be connected when the school accounts and database are implemented.</p>
+<p class="small">Messaging will be connected later.</p>
 </div>
 </section>
 
-<!-- MORE -->
 <section id="more" class="page">
 <div class="card">
 <h2>More Options</h2>
@@ -340,9 +322,7 @@ body{padding:0;background:white}
 <button onclick="showPage('calendar')">School Calendar</button>
 <h2>Recent Activity</h2>
 <ul id="activity"></ul>
-<div class="notice">
-Administrator and teacher accounts, permissions and shared database are not yet configured. This version stores records in this browser only.
-</div>
+<div class="notice">This version stores records in this browser only. Secure teacher accounts and a shared database will be added later.</div>
 </div>
 </section>
 
@@ -356,8 +336,7 @@ Administrator and teacher accounts, permissions and shared database are not yet 
 <button id="nav-more" onclick="showPage('more')"><span>•••</span>More</button>
 </nav>
 
-<script>
-const subjects=[
+<script>const subjects=[
 "Mathematics","English","Kiswahili","Biology","Chemistry",
 "Physics","Geography","History","CRE","Agriculture",
 "Business Studies"
@@ -370,15 +349,11 @@ let events=JSON.parse(localStorage.getItem("nimrodEvents")||"[]");
 function showPage(page){
 document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 document.getElementById(page).classList.add("active");
-
 document.querySelectorAll(".bottomnav button,.topnav button").forEach(b=>b.classList.remove("active"));
-
 let bottom=document.getElementById("nav-"+page);
 if(bottom)bottom.classList.add("active");
-
 let top=document.getElementById("top-"+page);
 if(top)top.classList.add("active");
-
 if(page==="home"||page==="classes"||page==="exams")updateDashboard();
 window.scrollTo(0,0);
 }
@@ -412,25 +387,17 @@ document.getElementById("activity").innerHTML=activities.length
 
 function updateDashboard(){
 document.getElementById("studentCount").textContent=students.length;
-
-let counts={
-"Form One":0,"Form Two":0,"Form Three":0,"Form Four":0
-};
-students.forEach(s=>{if(counts[s.form]!==undefined)counts[s.form]++});
-
+let counts={"Form One":0,"Form Two":0,"Form Three":0,"Form Four":0};
+students.forEach(s=>{if(counts[s.form]!==undefined)counts[s.form]++;});
 document.getElementById("classCounts").innerHTML=
 Object.keys(counts).map(f=>"<p>"+f+": <b>"+counts[f]+"</b> students</p>").join("");
-
-document.getElementById("teacherCount").textContent=
-localStorage.getItem("nimrodTeacherCount")||"0";
-document.getElementById("staffCount").textContent=
-localStorage.getItem("nimrodStaffCount")||"0";
+document.getElementById("teacherCount").textContent=localStorage.getItem("nimrodTeacherCount")||"0";
+document.getElementById("staffCount").textContent=localStorage.getItem("nimrodStaffCount")||"0";
 }
 
 function renderSubjects(){
 document.getElementById("subjectList").innerHTML=
 subjects.map(s=>"<div class='event'>📘 "+s+"</div>").join("");
-
 document.getElementById("subjectInputs").innerHTML=subjects.map((s,i)=>`
 <div><label>${s}</label>
 <input type="number" id="mark${i}" min="0" max="100" placeholder="Marks">
@@ -441,17 +408,14 @@ function saveStudent(){
 const name=document.getElementById("name").value.trim();
 const adm=document.getElementById("adm").value.trim();
 const form=document.getElementById("form").value;
-
 if(!name||!adm||!form){
 alert("Please enter student name, admission number and class.");
 return;
 }
-
 if(students.some(s=>s.adm.toLowerCase()===adm.toLowerCase())){
 alert("This admission number already exists.");
 return;
 }
-
 let marks=[];
 for(let i=0;i<subjects.length;i++){
 let value=document.getElementById("mark"+i).value;
@@ -461,24 +425,15 @@ return;
 }
 marks.push(Number(value));
 }
-
 let total=marks.reduce((a,b)=>a+b,0);
 let avg=total/subjects.length;
-
-students.push({
-name,adm,form,marks,total,
-average:avg,
-grade:grade(avg)
-});
-
+students.push({name,adm,form,marks,total,average:avg,grade:grade(avg)});
 localStorage.setItem("nimrodStudents",JSON.stringify(students));
 logActivity("Results saved for "+name+" ("+adm+")");
-
 document.getElementById("name").value="";
 document.getElementById("adm").value="";
 document.getElementById("form").value="";
 marks.forEach((_,i)=>document.getElementById("mark"+i).value="");
-
 render();
 updateDashboard();
 alert("Student results saved successfully!");
@@ -487,10 +442,8 @@ alert("Student results saved successfully!");
 function render(){
 let query=document.getElementById("search").value.toLowerCase();
 let filtered=students.filter(s=>
-s.name.toLowerCase().includes(query)||
-s.adm.toLowerCase().includes(query)
+s.name.toLowerCase().includes(query)||s.adm.toLowerCase().includes(query)
 );
-
 document.getElementById("records").innerHTML=filtered.map(s=>{
 let index=students.indexOf(s);
 return `<tr>
@@ -503,7 +456,6 @@ return `<tr>
 <button class="danger" onclick="deleteStudent(${index})">Delete</button></td>
 </tr>`;
 }).join("");
-
 document.getElementById("count").textContent="Total students: "+students.length;
 }
 
@@ -516,9 +468,7 @@ document.getElementById("slipContent").innerHTML=`
 <p><b>Class:</b> ${escapeHTML(s.form)}</p>
 <div class="table-wrap"><table>
 <tr><th>Subject</th><th>Marks</th><th>Grade</th></tr>
-${subjects.map((sub,i)=>`
-<tr><td>${sub}</td><td>${s.marks[i]}</td><td>${grade(s.marks[i])}</td></tr>
-`).join("")}
+${subjects.map((sub,i)=>`<tr><td>${sub}</td><td>${s.marks[i]}</td><td>${grade(s.marks[i])}</td></tr>`).join("")}
 </table></div>
 <h3>Total: ${s.total} / 1100</h3>
 <h3>Average: ${s.average.toFixed(2)}%</h3>
@@ -552,7 +502,6 @@ function renderEvents(){
 let html=events.length
 ?events.map(e=>`<div class="event"><strong>📅 ${escapeHTML(e.date)}</strong><p>${escapeHTML(e.title)}</p></div>`).join("")
 :"<div class='event'><p>No events added yet.</p></div>";
-
 document.getElementById("events").innerHTML=html;
 document.getElementById("calendarEvents").innerHTML=html;
 }
