@@ -26,9 +26,14 @@ th,td{padding:9px;border-bottom:1px solid #475569;text-align:left}
 .small{font-size:12px;color:#94a3b8}
 .result{color:#4ade80;font-weight:bold}
 .danger{background:#b91c1c}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#0f172a;padding:15px;border-radius:9px}
+.stat strong{display:block;font-size:25px;color:#60a5fa;margin-top:7px}
+.notice{background:#422006;color:#fde68a;padding:12px;border-radius:8px;font-size:13px}
+#activity{padding-left:20px;font-size:13px;color:#cbd5e1}
 @media print{
 body{background:white;color:black}
-header,.no-print,.card.form-card{display:none!important}
+header,.no-print,.card.form-card,.dashboard{display:none!important}
 .card{background:white;color:black}
 }
 </style>
@@ -40,7 +45,24 @@ header,.no-print,.card.form-card{display:none!important}
 </header>
 
 <main>
-<section class="card form-card">
+
+<section class="card dashboard">
+<h2>Dashboard</h2>
+<label class="small">Preview system role (demo only)</label>
+<select id="role" onchange="changeRole()">
+<option value="Admin">Administrator</option>
+<option value="Teacher">Teacher</option>
+</select>
+<div class="notice" id="roleNotice">
+Administrator preview: manage student records and view school activity.
+</div>
+<div class="stats">
+<div class="stat">Registered Students<strong id="studentCount">0</strong></div>
+<div class="stat">Subjects<strong>11</strong></div>
+</div>
+</section>
+
+<section class="card form-card" id="entryCard">
 <h2>Register Student & Enter Marks</h2>
 <input id="name" placeholder="Student full name">
 <input id="adm" placeholder="Admission number">
@@ -75,6 +97,13 @@ header,.no-print,.card.form-card{display:none!important}
 <div id="slipContent"></div>
 <button class="no-print" onclick="window.print()">Print Result Slip</button>
 </section>
+
+<section class="card dashboard">
+<h2>Activity Log</h2>
+<p class="small">Recent actions recorded on this browser.</p>
+<ul id="activity"></ul>
+</section>
+
 </main>
 
 <script>
@@ -85,11 +114,35 @@ const subjects=[
 ];
 
 let students=JSON.parse(localStorage.getItem("nimrodStudents")||"[]");
+let activities=JSON.parse(localStorage.getItem("nimrodActivity")||"[]");
 
 document.getElementById("subjectInputs").innerHTML=subjects.map((s,i)=>`
 <div><label>${s}</label>
 <input type="number" id="mark${i}" min="0" max="100" placeholder="Marks" required>
 </div>`).join("");
+
+function logActivity(message){
+activities.unshift(new Date().toLocaleString()+" — "+message);
+activities=activities.slice(0,20);
+localStorage.setItem("nimrodActivity",JSON.stringify(activities));
+showActivity();
+}
+
+function showActivity(){
+document.getElementById("activity").innerHTML=activities.length
+?activities.map(a=>"<li>"+escapeHTML(a)+"</li>").join("")
+:"<li>No activity recorded yet.</li>";
+}
+
+function changeRole(){
+let role=document.getElementById("role").value;
+let isTeacher=role==="Teacher";
+document.getElementById("roleNotice").textContent=isTeacher
+?"Teacher preview: enter student marks and view student results. User permissions are not secured yet."
+:"Administrator preview: manage student records and view school activity.";
+document.getElementById("entryCard").style.display="block";
+render();
+}
 
 function grade(avg){
 if(avg>=80)return "A";
@@ -134,6 +187,7 @@ grade:grade(avg)
 });
 
 localStorage.setItem("nimrodStudents",JSON.stringify(students));
+logActivity("Results saved for "+name+" ("+adm+")");
 
 document.getElementById("name").value="";
 document.getElementById("adm").value="";
@@ -150,6 +204,7 @@ let filtered=students.filter(s=>
 s.name.toLowerCase().includes(query)||
 s.adm.toLowerCase().includes(query)
 );
+let isTeacher=document.getElementById("role").value==="Teacher";
 
 document.getElementById("records").innerHTML=filtered.map(s=>{
 let index=students.indexOf(s);
@@ -160,12 +215,13 @@ return `<tr>
 <td>${s.average.toFixed(1)}%</td>
 <td class="result">${s.grade}</td>
 <td><button onclick="showSlip(${index})">View</button>
-<button class="danger" onclick="deleteStudent(${index})">Delete</button></td>
+${isTeacher?"":`<button class="danger" onclick="deleteStudent(${index})">Delete</button>`}</td>
 </tr>`;
 }).join("");
 
 document.getElementById("count").textContent=
 "Total students: "+students.length;
+document.getElementById("studentCount").textContent=students.length;
 }
 
 function escapeHTML(value){
@@ -196,14 +252,21 @@ document.getElementById("slip").scrollIntoView({behavior:"smooth"});
 }
 
 function deleteStudent(index){
+if(document.getElementById("role").value==="Teacher"){
+alert("Teacher preview cannot delete records.");
+return;
+}
 if(confirm("Delete this student record?")){
+let removed=students[index];
 students.splice(index,1);
 localStorage.setItem("nimrodStudents",JSON.stringify(students));
+logActivity("Deleted student record: "+removed.name);
 render();
 document.getElementById("slip").style.display="none";
 }
 }
 
+showActivity();
 render();
 </script>
 </body>
